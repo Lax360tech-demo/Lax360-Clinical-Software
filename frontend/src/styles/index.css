@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-navy: #0f2544;
+    --brand-navy-light: #1c385e;
+    --brand-teal: #0d9488;
+    --surface-canvas: #f4f6f9;
+    --surface-card: #ffffff;
+    --border-subtle: #e2e8f0;
+
+    /* Default Ocean Blue RGB theme variables */
+    --theme-primary-50: 240 244 249;
+    --theme-primary-100: 220 229 242;
+    --theme-primary-200: 188 208 231;
+    --theme-primary-300: 143 177 214;
+    --theme-primary-400: 91 138 192;
+    --theme-primary-500: 55 106 166;
+    --theme-primary-600: 39 82 138;
+    --theme-primary-700: 32 66 112;
+    --theme-primary-800: 28 56 94;
+    --theme-primary-900: 15 37 68;
+    --theme-primary-950: 9 24 46;
+
+    --theme-accent-50: 240 253 250;
+    --theme-accent-100: 204 251 241;
+    --theme-accent-200: 153 246 228;
+    --theme-accent-300: 94 234 212;
+    --theme-accent-400: 45 212 191;
+    --theme-accent-500: 20 184 166;
+    --theme-accent-600: 13 148 136;
+    --theme-accent-700: 15 118 110;
+    --theme-accent-800: 17 94 89;
+    --theme-accent-900: 19 78 74;
+  }
+
+  * {
+    @apply border-slate-200;
+  }
+
+  html,
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--surface-canvas);
+    color: #0f172a;
+  }
+
+  /* Custom thin scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl border border-slate-200/80 shadow-card;
+  }
+  .card-hover {
+    @apply bg-white rounded-xl border border-slate-200/80 shadow-card transition-shadow duration-200 hover:shadow-card-hover;
+  }
+  .input-field {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-600/10 disabled:bg-slate-50 disabled:text-slate-500;
+  }
+  .select-field {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 transition-colors focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-600/10 disabled:bg-slate-50 disabled:text-slate-500;
+  }
+  .label-text {
+    @apply block text-xs font-medium text-slate-700 mb-1.5;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-navy-900 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:bg-navy-800 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-navy-600/30 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition-all hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-600/15 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-teal {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:bg-teal-700 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-teal-500/30 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:bg-rose-700 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-rose-500/30 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900;
+  }
+  .table-th {
+    @apply px-3.5 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 bg-slate-50/80 border-b border-slate-200/80 whitespace-nowrap;
+  }
+  .table-th button {
+    @apply uppercase tracking-wider font-semibold;
+  }
+  .table-td {
+    @apply px-3.5 py-2.5 text-sm text-slate-700 border-b border-slate-100 whitespace-nowrap;
+  }
+}
+
+/* Smooth fade-in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Print styles for Prescriptions & Invoices */
+@media print {
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  /* When a printable preview modal is open, hide the background app completely */
+  body:has(.print-modal-root) #root {
+    display: none !important;
+  }
+  .print-modal-root {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+  .print-modal-dialog {
+    max-width: 100% !important;
+    max-height: none !important;
+    width: 100% !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    animation: none !important;
+  }
+  .print-modal-body {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .print-thermal-58 {
+    width: 54mm !important;
+    max-width: 54mm !important;
+    font-size: 9px !important;
+    line-height: 1.25 !important;
+  }
+  .print-thermal-80 {
+    width: 74mm !important;
+    max-width: 74mm !important;
+    font-size: 10.5px !important;
+    line-height: 1.3 !important;
+  }
+  .print-a5 {
+    width: 100% !important;
+    font-size: 11px !important;
+  }
+  .print-area table {
+    page-break-inside: auto;
+  }
+  .print-area tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+}
